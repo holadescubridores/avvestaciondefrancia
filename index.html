@@ -1153,19 +1153,18 @@
       const ext = document.getElementById('modal-ext-link');
 
       title.textContent = lang === 'ca' ? "Proposta de Curs / Club" : "Propuesta de Curso / Club";
-      ext.href = LINKS.formCursos;
-      ext.classList.remove('hidden');
+      ext.classList.add('hidden');
 
       let statusBanner = "";
       if (result.ok) {
-        statusBanner = `<p class="p-3.5 rounded-xl bg-forest-soft text-forest font-semibold mb-3">✓ ${lang === 'ca' ? 'Proposta enviada correctament al correu de l’associació! (Revisa també la carpeta de Spam la primera vegada).' : '¡Propuesta enviada correctamente al correo de la asociación! (Revisa también la carpeta de Spam la primera vez).'}</p>`;
+        statusBanner = `<p class="p-3.5 rounded-xl bg-forest-soft text-forest font-semibold mb-3">✓ Alta enviada al correu de l’associació!</p>`;
         formEl.reset();
       } else {
         statusBanner = `
           <div class="p-3.5 rounded-xl bg-xmasred-soft text-xmasred mb-3 space-y-1">
             <p class="font-semibold">⚠️ ${lang === 'ca' ? 'El navegador no ha pogut completar l’enviament directe des d’aquesta finestra.' : 'El navegador no ha podido completar el envío directo desde esta ventana.'}</p>
             <p class="text-xs opacity-90">${lang === 'ca' ? 'Detall tècnic:' : 'Detalle técnico:'} ${result.message}</p>
-            <p class="text-xs text-navy pt-1">${lang === 'ca' ? 'Assegura’t d’obrir la web des del teu enllaç públic de GitHub Pages (https://...) o fes servir el formulari extern.' : 'Asegúrate de abrir la web desde tu enlace público de GitHub Pages (https://...) o usa el formulario externo.'}</p>
+            <p class="text-xs text-navy pt-1">${lang === 'ca' ? 'Assegura’t d’obrir la web des del teu enllaç públic de GitHub Pages (https://...).' : 'Asegúrate de abrir la web desde tu enlace público de GitHub Pages (https://...).'}</p>
           </div>`;
       }
 
@@ -1220,12 +1219,11 @@
       const ext = document.getElementById('modal-ext-link');
 
       title.textContent = lang === 'ca' ? "Modalitat Seleccionada" : "Modalidad Seleccionada";
-      ext.href = LINKS.formSocis;
-      ext.classList.remove('hidden');
+      ext.classList.add('hidden');
 
       let statusBanner = "";
       if (result.ok) {
-        statusBanner = `<p class="p-3.5 rounded-xl bg-forest-soft text-forest font-semibold mb-3">✓ ${lang === 'ca' ? 'Alta enviada al correu de l’associació!' : '¡Alta enviada al correo de la asociación! (Revisa también Spam la primera vez).'}</p>`;
+        statusBanner = `<p class="p-3.5 rounded-xl bg-forest-soft text-forest font-semibold mb-3">✓ Alta enviada al correu de l’associació!</p>`;
         formEl.reset();
         toggleMecenesAmount();
       } else {
@@ -1233,7 +1231,7 @@
           <div class="p-3.5 rounded-xl bg-xmasred-soft text-xmasred mb-3 space-y-1">
             <p class="font-semibold">⚠️ ${lang === 'ca' ? 'El navegador no ha pogut completar l’enviament directe des d’aquesta finestra.' : 'El navegador no ha podido completar el envío directo desde esta ventana.'}</p>
             <p class="text-xs opacity-90">${lang === 'ca' ? 'Detall tècnic:' : 'Detalle técnico:'} ${result.message}</p>
-            <p class="text-xs text-navy pt-1">${lang === 'ca' ? 'Assegura’t d’obrir la web des del teu enllaç públic de GitHub Pages (https://...) o fes servir el formulari extern.' : 'Asegúrate de abrir la web desde tu enlace público de GitHub Pages (https://...) o usa el formulario externo.'}</p>
+            <p class="text-xs text-navy pt-1">${lang === 'ca' ? 'Assegura’t d’obrir la web des del teu enllaç públic de GitHub Pages (https://...).' : 'Asegúrate de abrir la web desde tu enlace público de GitHub Pages (https://...).'}</p>
           </div>`;
       }
 
