@@ -407,12 +407,12 @@
             <div class="lg:col-span-7 relative bg-navy-dark min-h-[280px] sm:min-h-[340px] flex items-center justify-center overflow-hidden">
               <img
                 id="bon-nadal-official-img"
-                src="bon-nadal-2026.jpg"
+                src="bon-nadal-2026.jpeg"
                 alt="BON NADAL 2026 us desitgen els veïns de L'ESTACIÓ DE FRANCIA"
                 class="w-full h-full object-cover"
                 onerror="handleBonNadalImgError()"
               />
-              <!-- Respaldo visual discreto si aún no se ha subido bon-nadal-2026.jpg al repositorio -->
+              <!-- Respaldo visual discreto si aún no se ha subido bon-nadal-2026.jpeg al repositorio -->
               <div id="bon-nadal-fallback" class="hidden w-full h-full p-6 text-center flex-col items-center justify-center bg-gradient-to-br from-navy via-navy-dark to-forest text-white space-y-3">
                 <div class="font-serif font-extrabold text-2xl sm:text-3xl tracking-wide">
                   <span class="text-red-400">BON</span> <span class="text-emerald-300">NADAL</span> <span class="text-red-400">2</span><span class="text-emerald-300">0</span><span class="text-red-400">2</span><span class="text-emerald-300">6</span>
@@ -421,7 +421,7 @@
                   us desitgen els veïns de <span class="font-bold not-italic">L'ESTACIÓ DE FRANCIA</span>
                 </p>
                 <p class="text-xs text-white/75 max-w-md" data-i18n="nadal_fallback_hint">
-                  Puja la foto oficial amb el nom «bon-nadal-2026.jpg» al repositori de GitHub perquè es mostri aquí automàticament.
+                  Puja la foto oficial amb el nom «bon-nadal-2026.jpeg» al repositori de GitHub perquè es mostri aquí automàticament.
                 </p>
               </div>
             </div>
@@ -544,12 +544,12 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="idea-nom" class="block text-xs font-bold text-navy mb-1.5" data-i18n="lbl_idea_nom">El teu nom (opcional)</label>
-              <input type="text" id="idea-nom" name="nom" placeholder="Nom" class="w-full px-4 py-2.5 rounded-xl bg-cream/60 border border-cream-border text-sm text-navy focus:bg-white focus:outline-none focus:border-navy" />
+              <label for="idea-nom" class="block text-xs font-bold text-navy mb-1.5" data-i18n="lbl_idea_nom">El teu nom *</label>
+              <input type="text" id="idea-nom" name="nom" required placeholder="Nom i cognoms" class="w-full px-4 py-2.5 rounded-xl bg-cream/60 border border-cream-border text-sm text-navy focus:bg-white focus:outline-none focus:border-navy" />
             </div>
             <div>
-              <label for="idea-contacte" class="block text-xs font-bold text-navy mb-1.5" data-i18n="lbl_idea_contacte">Contacte (opcional)</label>
-              <input type="text" id="idea-contacte" name="contacte" placeholder="Telèfon o correu" class="w-full px-4 py-2.5 rounded-xl bg-cream/60 border border-cream-border text-sm text-navy focus:bg-white focus:outline-none focus:border-navy" />
+              <label for="idea-contacte" class="block text-xs font-bold text-navy mb-1.5" data-i18n="lbl_idea_contacte">Contacte *</label>
+              <input type="text" id="idea-contacte" name="contacte" required placeholder="Telèfon o correu electrònic" class="w-full px-4 py-2.5 rounded-xl bg-cream/60 border border-cream-border text-sm text-navy focus:bg-white focus:outline-none focus:border-navy" />
             </div>
           </div>
 
@@ -579,7 +579,7 @@
           <span class="text-xs font-bold uppercase tracking-widest text-navy" data-i18n="socis_kicker">Participa amb l'Associació</span>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-1" data-i18n="socis_heading">Modalitats de Soci / Col·laboració</h2>
           <p class="text-sm text-navy/75 mt-1.5" data-i18n="socis_sub">
-            Tria directament una de les categories del formulari: Simpatitzant (0 €), Soci/a (10 €) o Mecenes (donació extra).
+            Indica el teu nom i contacte i tria la teva categoria: Simpatitzant (0 €), Soci/a (10 €) o Mecenes (donació extra).
           </p>
         </div>
 
@@ -587,6 +587,18 @@
           <input type="hidden" name="access_key" value="90057b47-dfba-4098-8c7f-0ed53aba6c22" />
           <input type="hidden" name="from_name" value="Web AVV Estacio de Franca - Can Mula" />
           <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
+          <!-- Camps obligatoris de Nom i Contacte per identificar l'alta -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="soci-nom" class="block text-xs font-bold text-navy mb-1.5" data-i18n="lbl_soci_nom">Nom i cognoms *</label>
+              <input type="text" id="soci-nom" name="nom" required placeholder="El teu nom" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-border text-sm text-navy focus:outline-none focus:border-navy" />
+            </div>
+            <div>
+              <label for="soci-contacte" class="block text-xs font-bold text-navy mb-1.5" data-i18n="lbl_soci_contacte">Contacte (telèfon o correu) *</label>
+              <input type="text" id="soci-contacte" name="contacte" required placeholder="Telèfon o correu electrònic" class="w-full px-4 py-2.5 rounded-xl bg-white border border-cream-border text-sm text-navy focus:outline-none focus:border-navy" />
+            </div>
+          </div>
 
           <div class="space-y-3">
             <!-- Opció 1: Simpatitzant 0 € -->
@@ -814,7 +826,7 @@
         btn_save_event: "Guardar acte",
         nadal_kicker: "Felicitació Oficial del Veïnat",
         nadal_heading: "Bon Nadal 2026 · Estació de França i Can Mulà",
-        nadal_fallback_hint: "Puja la foto oficial amb el nom «bon-nadal-2026.jpg» al repositori de GitHub perquè es mostri aquí automàticament.",
+        nadal_fallback_hint: "Puja la foto oficial amb el nom «bon-nadal-2026.jpeg» al repositori de GitHub perquè es mostri aquí automàticament.",
         nadal_badge: "★ Foto Oficial del Veïnat · Nadal 2026",
         nadal_card_title: "Bon Nadal 2026 us desitgen els veïns de l'Estació de França",
         nadal_card_p: "Veïns, veïnes, infants i famílies del barri reunides al voltant de l'arbre il·luminat per celebrar les festes junts a Mollet del Vallès.",
@@ -839,14 +851,16 @@
         club_2: "PASSEJADES SALUDABLES",
         club_3: "SORTIDES DE CAP DE SETMANA",
         lbl_idea_titol: "Idea de curs, taller o club *",
-        lbl_idea_nom: "El teu nom (opcional)",
-        lbl_idea_contacte: "Contacte (opcional)",
+        lbl_idea_nom: "El teu nom *",
+        lbl_idea_contacte: "Contacte *",
         lbl_idea_comentari: "Suggeriment de dia, horari o comentaris",
         link_gform_cursos: "Obrir formulari extern ↗",
         btn_send_idea: "Enviar proposta",
         socis_kicker: "Participa amb l'Associació",
         socis_heading: "Modalitats de Soci / Col·laboració",
-        socis_sub: "Tria directament una de les categories del formulari: Simpatitzant (0 €), Soci/a (10 €) o Mecenes (donació extra).",
+        socis_sub: "Indica el teu nom i contacte i tria la teva categoria: Simpatitzant (0 €), Soci/a (10 €) o Mecenes (donació extra).",
+        lbl_soci_nom: "Nom i cognoms *",
+        lbl_soci_contacte: "Contacte (telèfon o correu) *",
         cat_simp_title: "Simpatitzant",
         cat_simp_desc: "Suport i seguiment de les activitats del barri",
         cat_soci_title: "Soci/a",
@@ -891,7 +905,7 @@
         btn_save_event: "Guardar acto",
         nadal_kicker: "Felicitación Oficial del Vecindario",
         nadal_heading: "Bon Nadal 2026 · Estació de França y Can Mulà",
-        nadal_fallback_hint: "Sube la foto oficial con el nombre «bon-nadal-2026.jpg» al repositorio de GitHub para que se muestre aquí automáticamente.",
+        nadal_fallback_hint: "Sube la foto oficial con el nombre «bon-nadal-2026.jpeg» al repositorio de GitHub para que se muestre aquí automáticamente.",
         nadal_badge: "★ Foto Oficial del Vecindario · Navidad 2026",
         nadal_card_title: "Bon Nadal 2026 us desitgen els veïns de l'Estació de França",
         nadal_card_p: "Vecinos, vecinas, niños y familias del barrio reunidos alrededor del árbol iluminado para celebrar las fiestas juntos en Mollet del Vallès.",
@@ -916,14 +930,16 @@
         club_2: "PASEOS SALUDABLES",
         club_3: "SALIDAS DE FIN DE SEMANA",
         lbl_idea_titol: "Idea de curso, taller o club *",
-        lbl_idea_nom: "Tu nombre (opcional)",
-        lbl_idea_contacte: "Contacto (opcional)",
+        lbl_idea_nom: "Tu nombre *",
+        lbl_idea_contacte: "Contacto *",
         lbl_idea_comentari: "Sugerencia de día, horario o comentarios",
         link_gform_cursos: "Abrir formulario externo ↗",
         btn_send_idea: "Enviar propuesta",
         socis_kicker: "Participa con la Asociación",
         socis_heading: "Modalidades de Socio / Colaboración",
-        socis_sub: "Elige directamente una de las categorías del formulario: Simpatitzant (0 €), Soci/a (10 €) o Mecenes (donació extra).",
+        socis_sub: "Indica tu nombre y contacto y elige tu categoría: Simpatitzant (0 €), Soci/a (10 €) o Mecenes (donació extra).",
+        lbl_soci_nom: "Nombre y apellidos *",
+        lbl_soci_contacte: "Contacto (teléfono o correo) *",
         cat_simp_title: "Simpatitzant",
         cat_simp_desc: "Apoyo y seguimiento de las actividades del barrio",
         cat_soci_title: "Soci/a",
@@ -1188,10 +1204,12 @@
       btn.disabled = true;
       btn.textContent = lang === 'ca' ? "Enviant..." : "Enviando...";
 
+      const nom = document.getElementById('soci-nom').value.trim();
+      const contacte = document.getElementById('soci-contacte').value.trim();
       const cat = document.querySelector('input[name="categoria_soci"]:checked').value;
       const extra = document.getElementById('mecenes-import').value.trim();
 
-      const result = await submitFormToWeb3Forms(formEl, `Nova selecció de Soci: ${cat}`);
+      const result = await submitFormToWeb3Forms(formEl, `Nova alta de Soci (${nom}): ${cat}`);
 
       btn.disabled = false;
       btn.innerHTML = originalHtml;
@@ -1207,7 +1225,9 @@
 
       let statusBanner = "";
       if (result.ok) {
-        statusBanner = `<p class="p-3.5 rounded-xl bg-forest-soft text-forest font-semibold mb-3">✓ ${lang === 'ca' ? 'Selecció enviada al correu de l’associació! (Revisa també Spam la primera vegada).' : '¡Selección enviada al correo de la asociación! (Revisa también Spam la primera vez).'}</p>`;
+        statusBanner = `<p class="p-3.5 rounded-xl bg-forest-soft text-forest font-semibold mb-3">✓ ${lang === 'ca' ? 'Alta enviada al correu de l’associació!' : '¡Alta enviada al correo de la asociación! (Revisa también Spam la primera vez).'}</p>`;
+        formEl.reset();
+        toggleMecenesAmount();
       } else {
         statusBanner = `
           <div class="p-3.5 rounded-xl bg-xmasred-soft text-xmasred mb-3 space-y-1">
@@ -1219,7 +1239,9 @@
 
       body.innerHTML = `
         ${statusBanner}
-        <div class="p-4 rounded-xl bg-cream border border-cream-border text-sm">
+        <div class="p-4 rounded-xl bg-cream border border-cream-border text-sm space-y-1">
+          <div><strong>${lang === 'ca' ? 'Nom:' : 'Nombre:'}</strong> ${nom}</div>
+          <div><strong>${lang === 'ca' ? 'Contacte:' : 'Contacto:'}</strong> ${contacte}</div>
           <div><strong>${lang === 'ca' ? 'Categoria:' : 'Categoría:'}</strong> ${cat}</div>
           ${cat.includes('Mecenes') && extra ? `<div class="mt-1"><strong>${lang === 'ca' ? 'Donació extra:' : 'Donación extra:'}</strong> ${extra} €</div>` : ''}
         </div>
