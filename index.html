@@ -400,16 +400,9 @@
     <!-- ===================================================================== -->
     <section id="nadal2026" class="py-12 sm:py-16 border-b border-cream-border">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-forest" data-i18n="nadal_kicker">Felicitació Oficial del Veïnat</span>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-1" data-i18n="nadal_heading">Bon Nadal 2026 · Estació de França i Can Mulà</h2>
-          </div>
-          <label class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest-soft border border-forest/30 text-forest hover:bg-forest hover:text-white text-xs sm:text-sm font-semibold cursor-pointer transition-all">
-            <span>📷</span>
-            <span data-i18n="btn_upload_photo">Seleccionar foto oficial (JPG)</span>
-            <input type="file" id="bon-nadal-photo-input" accept="image/*" class="hidden" onchange="handleBonNadalPhotoUpload(event)" />
-          </label>
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-forest" data-i18n="nadal_kicker">Felicitació Oficial del Veïnat</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-1" data-i18n="nadal_heading">Bon Nadal 2026 · Estació de França i Can Mulà</h2>
         </div>
 
         <!-- Postal / Foto grupal oficial en persona BON NADAL 2026 -->
@@ -418,12 +411,12 @@
             <div class="lg:col-span-7 relative bg-navy-dark min-h-[280px] sm:min-h-[340px] flex items-center justify-center overflow-hidden">
               <img
                 id="bon-nadal-official-img"
-                src="BON NADAL 26 (2).jpg.jpeg"
+                src="bon-nadal-2026.jpg"
                 alt="BON NADAL 2026 us desitgen els veïns de L'ESTACIÓ DE FRANCIA"
                 class="w-full h-full object-cover"
                 onerror="handleBonNadalImgError()"
               />
-              <!-- Fallback net només si l'arxiu local encara no s'ha pujat al repositori -->
+              <!-- Respaldo visual discreto si aún no se ha subido bon-nadal-2026.jpg al repositorio -->
               <div id="bon-nadal-fallback" class="hidden w-full h-full p-6 text-center flex-col items-center justify-center bg-gradient-to-br from-navy via-navy-dark to-forest text-white space-y-3">
                 <div class="font-serif font-extrabold text-2xl sm:text-3xl tracking-wide">
                   <span class="text-red-400">BON</span> <span class="text-emerald-300">NADAL</span> <span class="text-red-400">2</span><span class="text-emerald-300">0</span><span class="text-red-400">2</span><span class="text-emerald-300">6</span>
@@ -432,11 +425,8 @@
                   us desitgen els veïns de <span class="font-bold not-italic">L'ESTACIÓ DE FRANCIA</span>
                 </p>
                 <p class="text-xs text-white/75 max-w-md" data-i18n="nadal_fallback_hint">
-                  Puja la foto oficial «BON NADAL 26 (2).jpg.jpeg» al repositori de GitHub o selecciona-la aquí per visualitzar-la.
+                  Puja la foto oficial amb el nom «bon-nadal-2026.jpg» al repositori de GitHub perquè es mostri aquí automàticament.
                 </p>
-                <button type="button" onclick="document.getElementById('bon-nadal-photo-input').click()" class="px-4 py-2 rounded-xl bg-ochre text-navy font-bold text-xs hover:bg-ochre-light transition-colors" data-i18n="btn_select_file">
-                  Carregar foto oficial ara
-                </button>
               </div>
             </div>
 
@@ -576,7 +566,7 @@
             <a href="https://docs.google.com/forms/d/e/1FAIpQLSffaDxIBE-beedancGMqfU6t9UpuDXHdOwWnuIdFxmHG9NGNQ/viewform" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-navy/75 hover:text-navy underline">
               <span data-i18n="link_gform_cursos">Obrir formulari extern ↗</span>
             </a>
-            <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy-light transition-colors">
+            <button type="submit" id="btn-submit-idea" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy-light disabled:opacity-60 transition-colors">
               <span data-i18n="btn_send_idea">Enviar proposta</span>
             </button>
           </div>
@@ -648,7 +638,7 @@
             <a href="https://docs.google.com/forms/d/e/1FAIpQLSfLMtg06SoBOJVF0woW6y1lvkEFDyGkmKKr2sv_XDGs0wM77w/viewform" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-navy/75 hover:text-navy underline">
               <span data-i18n="link_gform_socis">Obrir formulari extern ↗</span>
             </a>
-            <button type="submit" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy-light transition-colors">
+            <button type="submit" id="btn-submit-soci" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-navy text-white text-sm font-semibold hover:bg-navy-light disabled:opacity-60 transition-colors">
               <span data-i18n="btn_send_soci">Confirmar selecció</span>
             </button>
           </div>
@@ -768,6 +758,11 @@
   </div>
 
   <script>
+    // =========================================================================
+    // CLAU D'ENVIAMENT PER CORREU (WEB3FORMS)
+    // =========================================================================
+    const WEB3FORMS_ACCESS_KEY = "90057b47-dfba-4098-8c7f-0ed53aba6c22";
+
     const LINKS = {
       instagram: "https://www.instagram.com/avvestaciondefrancia/",
       belenVideo: "https://www.youtube.com/watch?v=8y9rfZOpE9c",
@@ -823,9 +818,7 @@
         btn_save_event: "Guardar acte",
         nadal_kicker: "Felicitació Oficial del Veïnat",
         nadal_heading: "Bon Nadal 2026 · Estació de França i Can Mulà",
-        btn_upload_photo: "Seleccionar foto oficial (JPG)",
-        nadal_fallback_hint: "Puja la foto oficial «BON NADAL 26 (2).jpg.jpeg» al repositori de GitHub o selecciona-la aquí per visualitzar-la.",
-        btn_select_file: "Carregar foto oficial ara",
+        nadal_fallback_hint: "Puja la foto oficial amb el nom «bon-nadal-2026.jpg» al repositori de GitHub perquè es mostri aquí automàticament.",
         nadal_badge: "★ Foto Oficial del Veïnat · Nadal 2026",
         nadal_card_title: "Bon Nadal 2026 us desitgen els veïns de l'Estació de França",
         nadal_card_p: "Veïns, veïnes, infants i famílies del barri reunides al voltant de l'arbre il·luminat per celebrar les festes junts a Mollet del Vallès.",
@@ -904,9 +897,7 @@
         btn_save_event: "Guardar acto",
         nadal_kicker: "Felicitación Oficial del Vecindario",
         nadal_heading: "Bon Nadal 2026 · Estació de França y Can Mulà",
-        btn_upload_photo: "Seleccionar foto oficial (JPG)",
-        nadal_fallback_hint: "Sube la foto oficial «BON NADAL 26 (2).jpg.jpeg» al repositorio de GitHub o selecciónala aquí para visualizarla.",
-        btn_select_file: "Cargar foto oficial ahora",
+        nadal_fallback_hint: "Sube la foto oficial con el nombre «bon-nadal-2026.jpg» al repositorio de GitHub para que se muestre aquí automáticamente.",
         nadal_badge: "★ Foto Oficial del Vecindario · Navidad 2026",
         nadal_card_title: "Bon Nadal 2026 us desitgen els veïns de l'Estació de França",
         nadal_card_p: "Vecinos, vecinas, niños y familias del barrio reunidos alrededor del árbol iluminado para celebrar las fiestas juntos en Mollet del Vallès.",
@@ -964,7 +955,6 @@
       document.getElementById('footer-year').textContent = new Date().getFullYear();
       loadState();
       renderAgenda();
-      loadSavedBonNadalPhoto();
 
       const btn = document.getElementById('mobile-menu-btn');
       const menu = document.getElementById('mobile-menu');
@@ -1038,58 +1028,36 @@
       }
     }
 
-    function handleBonNadalPhotoUpload(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        const dataUrl = evt.target.result;
-        const img = document.getElementById('bon-nadal-official-img');
-        const fb = document.getElementById('bon-nadal-fallback');
-        img.src = dataUrl;
-        img.classList.remove('hidden');
-        fb.classList.add('hidden');
-        fb.classList.remove('flex');
-        try {
-          localStorage.setItem('avv_bon_nadal_official_photo', dataUrl);
-        } catch (err) {}
-        e.target.value = '';
-        showToast(I18N[lang].toast_photo_ok);
-      };
-      reader.readAsDataURL(file);
-    }
-
     // Agenda
-    function formatDateBox(dateStr) {
-      const parts = dateStr.split('-');
-      if (parts.length !== 3) return { day: '18', month: 'DES' };
-      const caMonths = ['GEN', 'FEB', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OCT', 'NOV', 'DES'];
-      const esMonths = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
-      const idx = Math.max(0, Math.min(11, parseInt(parts[1], 10) - 1));
-      return { day: parts[2], month: lang === 'ca' ? caMonths[idx] : esMonths[idx] };
-    }
-
     function renderAgenda() {
-      const box = document.getElementById('events-list');
-      if (!box) return;
-      const sorted = [...agendaItems].sort((a, b) => a.date.localeCompare(b.date));
+      const container = document.getElementById('events-list');
+      if (!container) return;
 
-      box.innerHTML = sorted.map((ev, i) => {
-        const d = formatDateBox(ev.date);
-        const title = typeof ev.title === 'object' ? ev.title[lang] : ev.title;
-        const place = typeof ev.place === 'object' ? ev.place[lang] : ev.place;
-        const badgeBg = i === 0 ? 'bg-xmasred' : 'bg-navy';
+      const sorted = [...agendaItems].sort((a, b) => a.date.localeCompare(b.date));
+      const monthsCa = ['GEN', 'FEB', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OCT', 'NOV', 'DES'];
+      const monthsEs = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
+
+      container.innerHTML = sorted.map(item => {
+        const parts = (item.date || '2026-12-18').split('-');
+        const day = parts[2] || '18';
+        const mIdx = Math.max(0, Math.min(11, parseInt(parts[1], 10) - 1));
+        const monthLabel = lang === 'ca' ? monthsCa[mIdx] : monthsEs[mIdx];
+        const titleText = typeof item.title === 'object' ? (item.title[lang] || item.title.ca) : item.title;
+        const placeText = typeof item.place === 'object' ? (item.place[lang] || item.place.ca) : item.place;
 
         return `
-          <article class="bg-cream rounded-2xl border ${i === 0 ? 'border-xmasred/40' : 'border-cream-border'} shadow-card p-5 flex items-start gap-4">
-            <div class="w-14 h-15 px-2 py-1.5 rounded-xl ${badgeBg} text-white text-center shrink-0">
-              <div class="text-xl font-extrabold leading-none">${d.day}</div>
-              <div class="text-[10px] font-bold tracking-wider uppercase mt-1">${d.month}</div>
+          <article class="flex items-start gap-4 p-5 rounded-2xl border ${item.featured ? 'bg-xmasred-soft/50 border-xmasred/35' : 'bg-cream border-cream-border'} shadow-xs">
+            <div class="w-16 h-16 rounded-2xl ${item.featured ? 'bg-xmasred text-white' : 'bg-navy text-white'} flex flex-col items-center justify-center shrink-0">
+              <span class="font-serif font-extrabold text-xl leading-none">${day}</span>
+              <span class="text-[11px] font-bold tracking-wider mt-1">${monthLabel}</span>
             </div>
             <div class="min-w-0 flex-1">
-              <div class="text-xs font-bold text-ochre-dark">🕒 ${ev.time}</div>
-              <h3 class="font-serif font-bold text-base sm:text-lg text-navy mt-0.5">${title}</h3>
-              <p class="text-xs sm:text-sm text-navy/75 mt-1">📍 ${place}</p>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-bold ${item.featured ? 'text-xmasred' : 'text-ochre-dark'}">
+                <span>🕒 ${item.time}</span>
+                ${item.featured ? `<span class="px-2 py-0.5 rounded-full bg-white text-xmasred border border-xmasred/25">${lang === 'ca' ? 'Proper acte' : 'Próximo acto'}</span>` : ''}
+              </div>
+              <h3 class="font-serif font-bold text-base sm:text-lg text-navy mt-1 leading-snug">${titleText}</h3>
+              <p class="text-xs sm:text-sm text-navy/80 mt-1">📍 ${placeText}</p>
             </div>
           </article>
         `;
@@ -1097,32 +1065,45 @@
     }
 
     function toggleAddEventForm() {
-      document.getElementById('add-event-panel').classList.toggle('hidden');
+      const panel = document.getElementById('add-event-panel');
+      if (panel) panel.classList.toggle('hidden');
     }
 
     function handleAddEvent(e) {
       e.preventDefault();
+      const date = document.getElementById('ev-date').value;
+      const time = document.getElementById('ev-time').value.trim();
+      const title = document.getElementById('ev-title').value.trim();
+      const place = document.getElementById('ev-place').value.trim();
+      if (!date || !time || !title || !place) return;
+
       agendaItems.push({
         id: Date.now(),
-        date: document.getElementById('ev-date').value,
-        time: document.getElementById('ev-time').value,
-        title: document.getElementById('ev-title').value,
-        place: document.getElementById('ev-place').value
+        date,
+        time,
+        title: { ca: title, es: title },
+        place: { ca: place, es: place },
+        featured: false
       });
-      localStorage.setItem('avv_agenda_mollet_v1', JSON.stringify(agendaItems));
-      renderAgenda();
+
+      try {
+        localStorage.setItem('avv_agenda_mollet_v1', JSON.stringify(agendaItems));
+      } catch (err) {}
+
       document.getElementById('new-event-form').reset();
       toggleAddEventForm();
+      renderAgenda();
       showToast(I18N[lang].toast_event_ok);
     }
 
     function resetDefaultEvents() {
       agendaItems = [...DEFAULT_AGENDA];
-      localStorage.setItem('avv_agenda_mollet_v1', JSON.stringify(agendaItems));
+      try {
+        localStorage.removeItem('avv_agenda_mollet_v1');
+      } catch (err) {}
       renderAgenda();
     }
 
-    // Clubs temàtics i formulari simple d'idees de cursos
     function selectClubSuggestion(text) {
       const input = document.getElementById('idea-titol');
       if (input) {
@@ -1131,25 +1112,78 @@
       }
     }
 
-    function handleIdeaCursoSubmit(e) {
+    async function sendEmailViaWeb3Forms(subject, fields) {
+      if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === "POSA_AQUI_LA_TEVA_CLAU_WEB3FORMS") {
+        return { configured: false, ok: false };
+      }
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: subject,
+            from_name: "Web AVV Estació de França - Can Mulà",
+            ...fields
+          })
+        });
+        const data = await res.json();
+        return { configured: true, ok: Boolean(data.success) };
+      } catch (err) {
+        return { configured: true, ok: false };
+      }
+    }
+
+    async function handleIdeaCursoSubmit(e) {
       e.preventDefault();
+      const btn = document.getElementById('btn-submit-idea');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = lang === 'ca' ? "Enviant..." : "Enviando...";
+
       const rol = document.querySelector('input[name="rol_curso"]:checked').value;
       const titol = document.getElementById('idea-titol').value.trim();
       const nom = document.getElementById('idea-nom').value.trim();
       const contacte = document.getElementById('idea-contacte').value.trim();
       const comentari = document.getElementById('idea-comentari').value.trim();
 
+      const result = await sendEmailViaWeb3Forms(
+        `Nova proposta de Curs/Club: ${titol}`,
+        {
+          Participacio: rol,
+          Proposta: titol,
+          Nom: nom || "No indicat",
+          Contacte: contacte || "No indicat",
+          Comentaris: comentari || "Sense comentaris"
+        }
+      );
+
+      btn.disabled = false;
+      btn.innerHTML = originalHtml;
+
       const modal = document.getElementById('info-modal');
       const title = document.getElementById('modal-title');
       const body = document.getElementById('modal-body');
       const ext = document.getElementById('modal-ext-link');
 
-      title.textContent = lang === 'ca' ? "Proposta de Curs / Club Rebuda" : "Propuesta de Curso / Club Recibida";
+      title.textContent = lang === 'ca' ? "Proposta de Curs / Club" : "Propuesta de Curso / Club";
       ext.href = LINKS.formCursos;
       ext.classList.remove('hidden');
 
+      let statusBanner = "";
+      if (!result.configured) {
+        statusBanner = `<p class="p-3.5 rounded-xl bg-ochre-soft text-ochre-dark font-semibold mb-3 text-xs sm:text-sm">ℹ️ ${lang === 'ca' ? 'Falta configurar la clau de correu (WEB3FORMS_ACCESS_KEY) al codi. Mentrestant, pots enviar-ho també pel formulari extern.' : 'Falta configurar la clave de correo (WEB3FORMS_ACCESS_KEY) en el código. Mientras tanto, puedes enviarlo también por el formulario externo.'}</p>`;
+      } else if (result.ok) {
+        statusBanner = `<p class="p-3.5 rounded-xl bg-forest-soft text-forest font-semibold mb-3">✓ ${lang === 'ca' ? 'Proposta enviada correctament al correu de l’associació!' : '¡Propuesta enviada correctamente al correo de la asociación!'}</p>`;
+      } else {
+        statusBanner = `<p class="p-3.5 rounded-xl bg-xmasred-soft text-xmasred font-semibold mb-3">⚠️ ${lang === 'ca' ? 'No s’ha pogut enviar el correu ara mateix. Pots fer servir el formulari extern.' : 'No se ha podido enviar el correo ahora mismo. Puedes usar el formulario externo.'}</p>`;
+      }
+
       body.innerHTML = `
-        <p class="p-3.5 rounded-xl bg-forest-soft text-forest font-semibold mb-3">✓ ${lang === 'ca' ? 'Gràcies per proposar una idea per al barri!' : '¡Gracias por proponer una idea para el barrio!'}</p>
+        ${statusBanner}
         <div class="space-y-1.5 text-xs sm:text-sm bg-cream p-4 rounded-xl border border-cream-border">
           <div><strong>${lang === 'ca' ? 'Participació:' : 'Participación:'}</strong> ${rol}</div>
           <div><strong>${lang === 'ca' ? 'Idea / Club:' : 'Idea / Club:'}</strong> ${titol}</div>
@@ -1161,7 +1195,9 @@
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      document.getElementById('idea-curso-form').reset();
+      if (result.ok) {
+        document.getElementById('idea-curso-form').reset();
+      }
       showToast(I18N[lang].toast_idea_ok);
     }
 
@@ -1177,10 +1213,26 @@
       }
     }
 
-    function handleSimpleSociSubmit(e) {
+    async function handleSimpleSociSubmit(e) {
       e.preventDefault();
+      const btn = document.getElementById('btn-submit-soci');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = lang === 'ca' ? "Enviant..." : "Enviando...";
+
       const cat = document.querySelector('input[name="categoria_soci"]:checked').value;
       const extra = document.getElementById('mecenes-import').value.trim();
+
+      const result = await sendEmailViaWeb3Forms(
+        `Nova selecció de Soci: ${cat}`,
+        {
+          Categoria: cat,
+          Donacio_extra: cat.includes('Mecenes') && extra ? `${extra} €` : "No aplica"
+        }
+      );
+
+      btn.disabled = false;
+      btn.innerHTML = originalHtml;
 
       const modal = document.getElementById('info-modal');
       const title = document.getElementById('modal-title');
@@ -1191,8 +1243,17 @@
       ext.href = LINKS.formSocis;
       ext.classList.remove('hidden');
 
+      let statusBanner = "";
+      if (!result.configured) {
+        statusBanner = `<p class="p-3.5 rounded-xl bg-ochre-soft text-ochre-dark font-semibold mb-3 text-xs sm:text-sm">ℹ️ ${lang === 'ca' ? 'Falta configurar la clau de correu (WEB3FORMS_ACCESS_KEY) al codi. Pots completar-ho també al formulari extern.' : 'Falta configurar la clave de correo (WEB3FORMS_ACCESS_KEY) en el código. Puedes completarlo también en el formulario externo.'}</p>`;
+      } else if (result.ok) {
+        statusBanner = `<p class="p-3.5 rounded-xl bg-forest-soft text-forest font-semibold mb-3">✓ ${lang === 'ca' ? 'Selecció enviada al correu de l’associació!' : '¡Selección enviada al correo de la asociación!'}</p>`;
+      } else {
+        statusBanner = `<p class="p-3.5 rounded-xl bg-xmasred-soft text-xmasred font-semibold mb-3">⚠️ ${lang === 'ca' ? 'No s’ha pogut enviar el correu ara mateix. Pots fer servir el formulari extern.' : 'No se ha podido enviar el correo ahora mismo. Puedes usar el formulario externo.'}</p>`;
+      }
+
       body.innerHTML = `
-        <p class="p-3.5 rounded-xl bg-forest-soft text-forest font-semibold mb-3">✓ ${lang === 'ca' ? 'Has seleccionat la categoria:' : 'Has seleccionado la categoría:'}</p>
+        ${statusBanner}
         <div class="p-4 rounded-xl bg-cream border border-cream-border text-sm">
           <div><strong>${lang === 'ca' ? 'Categoria:' : 'Categoría:'}</strong> ${cat}</div>
           ${cat.includes('Mecenes') && extra ? `<div class="mt-1"><strong>${lang === 'ca' ? 'Donació extra:' : 'Donación extra:'}</strong> ${extra} €</div>` : ''}
