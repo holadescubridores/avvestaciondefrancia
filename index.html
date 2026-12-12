@@ -97,7 +97,7 @@
 
         <!-- Marca amb locomotora clàssica -->
         <a href="#inici" class="flex items-center gap-3 group focus:outline-none">
-          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-cream border border-cream-border flex items-center justify-center p-1.5 group-hover:border-navy transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-cream border border-cream-border flex items-center justify-center p-1.5 group-hover:border-navy transition-colors">
             <svg viewBox="0 0 120 105" class="w-full h-full fill-navy" aria-hidden="true">
               <circle cx="48" cy="24" r="6.5" />
               <circle cx="57" cy="17" r="9.5" />
@@ -126,7 +126,7 @@
               AVV Estació de França
             </span>
             <span class="text-xs font-semibold text-ochre-dark tracking-wide">
-              Can Mulà · Mollet del Vallès
+              Can Mulà · Mollet
             </span>
           </div>
         </a>
@@ -664,36 +664,59 @@
     <!-- ===================================================================== -->
     <section id="pessebre-record" class="py-12 sm:py-16 bg-ochre-soft/55">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white rounded-3xl border border-ochre/45 shadow-card p-6 sm:p-8">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="space-y-3 max-w-2xl">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1 rounded-full bg-ochre-soft border border-ochre/40 text-ochre-dark text-xs font-bold uppercase tracking-wider" data-i18n="belen_badge_mem">
-                  Espai de Record
-                </span>
-                <span class="px-3 py-1 rounded-full bg-cream border border-cream-border text-navy/80 text-xs font-semibold" data-i18n="belen_badge_no">
-                  Enguany no hi ha pessebre
-                </span>
+        <div class="bg-white rounded-3xl border border-ochre/45 shadow-card overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Foto de record del Pessebre de Goma EVA -->
+            <div class="lg:col-span-5 bg-cream relative flex items-center justify-center min-h-[220px] border-b lg:border-b-0 lg:border-r border-ochre/30">
+              <img
+                id="pessebre-record-img"
+                src="pessebre-goma-eva.jpeg"
+                alt="Record del Pessebre de Goma EVA de l'Estació de França"
+                onerror="handlePessebreImgError()"
+                class="w-full h-full max-h-[340px] object-cover block"
+              />
+              <div id="pessebre-record-fallback" class="hidden flex-col items-center justify-center text-center p-6 text-navy/80 space-y-2">
+                <span class="text-3xl">⭐🎄</span>
+                <p class="font-serif font-bold text-sm text-navy" data-i18n="belen_photo_title">
+                  Pessebre artesanal de Goma EVA
+                </p>
+                <p class="text-xs text-navy/70" data-i18n="belen_photo_hint">
+                  Puja la foto amb el nom «pessebre-goma-eva.jpeg» al repositori de GitHub.
+                </p>
               </div>
-
-              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy" data-i18n="belen_title">
-                Record del Pessebre de Goma EVA
-              </h2>
-
-              <p class="text-sm sm:text-base text-navy/80 leading-relaxed" data-i18n="belen_p1">
-                <strong>Aquest any no hi ha pessebre</strong> muntat al barri, però volem conservar aquí el <strong>record</strong> de l'estimat Pessebre de Goma EVA fet a mà en edicions anteriors pels veïns i veïnes.
-              </p>
-              <p class="text-sm text-navy/75 leading-relaxed" data-i18n="belen_p2">
-                Pots tornar a veure el vídeo de record d'aquell treball artesanal col·lectiu directament a YouTube.
-              </p>
             </div>
 
-            <div class="shrink-0">
-              <a href="https://www.youtube.com/watch?v=8y9rfZOpE9c" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-xmasred text-white font-semibold text-sm hover:bg-xmasred-dark shadow-card transition-all">
-                <span>▶</span>
-                <span data-i18n="belen_btn_video">Veure vídeo del Pessebre a YouTube</span>
-                <span>↗</span>
-              </a>
+            <!-- Text i botó al vídeo de YouTube -->
+            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-ochre-soft border border-ochre/40 text-ochre-dark text-xs font-bold uppercase tracking-wider" data-i18n="belen_badge_mem">
+                    Espai de Record
+                  </span>
+                  <span class="px-3 py-1 rounded-full bg-cream border border-cream-border text-navy/80 text-xs font-semibold" data-i18n="belen_badge_no">
+                    Enguany no hi ha pessebre
+                  </span>
+                </div>
+
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy" data-i18n="belen_title">
+                  Record del Pessebre de Goma EVA
+                </h2>
+
+                <p class="text-sm sm:text-base text-navy/80 leading-relaxed" data-i18n="belen_p1">
+                  Aquest any no hi ha pessebre muntat al barri, però volem conservar aquí el record de l'estimat Pessebre de Goma EVA fet a mà en edicions anteriors pels veïns i veïnes.
+                </p>
+                <p class="text-sm text-navy/75 leading-relaxed" data-i18n="belen_p2">
+                  Pots tornar a veure el vídeo de record d'aquell treball artesanal col·lectiu directament a YouTube.
+                </p>
+              </div>
+
+              <div>
+                <a href="https://www.youtube.com/watch?v=8y9rfZOpE9c" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-xmasred text-white font-semibold text-sm hover:bg-xmasred-dark shadow-card transition-all">
+                  <span>▶</span>
+                  <span data-i18n="belen_btn_video">Veure vídeo del Pessebre a YouTube</span>
+                  <span>↗</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -913,6 +936,8 @@
         btn_share_ig: "Veure a Instagram",
         belen_badge_mem: "Espai de Record",
         belen_badge_no: "Enguany no hi ha pessebre",
+        belen_photo_title: "Pessebre artesanal de Goma EVA",
+        belen_photo_hint: "Puja la foto amb el nom «pessebre-goma-eva.jpeg» al repositori de GitHub.",
         belen_title: "Record del Pessebre de Goma EVA",
         belen_p1: "Aquest any no hi ha pessebre muntat al barri, però volem conservar aquí el record de l'estimat Pessebre de Goma EVA fet a mà en edicions anteriors pels veïns i veïnes.",
         belen_p2: "Pots tornar a veure el vídeo de record d'aquell treball artesanal col·lectiu directament a YouTube.",
@@ -1008,6 +1033,8 @@
         btn_share_ig: "Ver en Instagram",
         belen_badge_mem: "Espacio de Recuerdo",
         belen_badge_no: "Este año no hay belén",
+        belen_photo_title: "Belén artesanal de Goma EVA",
+        belen_photo_hint: "Sube la foto con el nombre «pessebre-goma-eva.jpeg» al repositorio de GitHub.",
         belen_title: "Recuerdo del Belén de Goma EVA",
         belen_p1: "Este año no hay belén montado en el barrio, pero queremos conservar aquí el recuerdo del querido Belén de Goma EVA hecho a mano en ediciones anteriores por los vecinos y vecinas.",
         belen_p2: "Puedes volver a ver el vídeo de recuerdo de aquel trabajo artesanal colectivo directamente en YouTube.",
@@ -1246,6 +1273,16 @@
     function handleBonNadalImgError() {
       const img = document.getElementById('bon-nadal-official-img');
       const fb = document.getElementById('bon-nadal-fallback');
+      if (img) img.classList.add('hidden');
+      if (fb) {
+        fb.classList.remove('hidden');
+        fb.classList.add('flex');
+      }
+    }
+
+    function handlePessebreImgError() {
+      const img = document.getElementById('pessebre-record-img');
+      const fb = document.getElementById('pessebre-record-fallback');
       if (img) img.classList.add('hidden');
       if (fb) {
         fb.classList.remove('hidden');
