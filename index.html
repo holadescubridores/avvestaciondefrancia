@@ -833,6 +833,22 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- BARRA FLOTANT D'EXPORTACIÓ PER A GITHUB (NOMÉS EN MODE EDICIÓ ALT+E)  -->
+  <!-- ===================================================================== -->
+  <div id="admin-export-bar" class="fixed bottom-4 left-4 right-4 sm:right-auto z-40 hidden flex-wrap items-center gap-2.5 p-3 sm:px-4 sm:py-3 rounded-2xl bg-navy-dark/95 text-white border-2 border-ochre shadow-2xl backdrop-blur-xs">
+    <span class="text-xs font-bold text-ochre-light px-1">🛠️ Mode Edició:</span>
+    <button type="button" onclick="copyUpdatedHtmlForGitHub()" class="px-3.5 py-2 rounded-xl bg-ochre text-navy-dark hover:bg-ochre-light text-xs font-extrabold transition-colors">
+      📋 Copiar index.html per a GitHub
+    </button>
+    <button type="button" onclick="downloadUpdatedHtmlForGitHub()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors">
+      ⬇️ Descarregar index.html
+    </button>
+    <button type="button" onclick="toggleAdminMode()" class="px-2.5 py-2 rounded-xl text-white/70 hover:text-white text-xs font-bold" title="Sortir del mode edició">
+      ✕
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- MODAL PER EDITAR L'ACTE DESTACAT (MODE EDICIÓ ALT + E)                -->
   <!-- ===================================================================== -->
   <div id="featured-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-dark/75 backdrop-blur-xs" role="dialog" aria-modal="true">
@@ -1287,6 +1303,7 @@
       const agendaAdmin = document.getElementById('agenda-admin-controls');
       const newsAdmin = document.getElementById('news-admin-controls');
       const addPanel = document.getElementById('add-event-panel');
+      const exportBar = document.getElementById('admin-export-bar');
 
       if (editFeatBtn) {
         editFeatBtn.classList.toggle('hidden', !isAdminMode);
@@ -1303,6 +1320,11 @@
         newsAdmin.classList.toggle('flex', isAdminMode);
       }
 
+      if (exportBar) {
+        exportBar.classList.toggle('hidden', !isAdminMode);
+        exportBar.classList.toggle('flex', isAdminMode);
+      }
+
       if (!isAdminMode && addPanel) {
         addPanel.classList.add('hidden');
       }
@@ -1312,6 +1334,92 @@
       if (notify) {
         showToast(isAdminMode ? I18N[lang].toast_admin_on : I18N[lang].toast_admin_off);
       }
+    }
+
+    function buildExportableHtml() {
+      const currentFeatured = featuredAct || DEFAULT_FEATURED;
+      const currentAgenda = Array.isArray(agendaItems) ? agendaItems : DEFAULT_AGENDA;
+      const currentNews = Array.isArray(newsItems) ? newsItems : DEFAULT_NEWS;
+
+      // Clonem el document actual i el deixem net (sense modals oberts ni mode admin visible)
+      const docClone = document.documentElement.cloneNode(true);
+
+      const cleanHideIds = [
+        'btn-edit-featured',
+        'agenda-admin-controls',
+        'news-admin-controls',
+        'add-event-panel',
+        'admin-export-bar',
+        'info-modal',
+        'featured-editor-modal',
+        'news-editor-modal',
+        'toast'
+      ];
+      cleanHideIds.forEach(id => {
+        const el = docClone.querySelector('#' + id);
+        if (el) {
+          el.classList.add('hidden');
+          el.classList.remove('flex', 'inline-flex');
+        }
+      });
+
+      const mobileMenu = docClone.querySelector('#mobile-menu');
+      if (mobileMenu) mobileMenu.classList.add('hidden');
+
+      let htmlOut = '<!DOCTYPE html>\n' + docClone.outerHTML;
+
+      // Actualitzem les constants per defecte dins l'script perquè tothom ho vegi en obrir la web
+      htmlOut = htmlOut.replace(
+        /const DEFAULT_AGENDA = \[[\s\S]*?\n    \];/,
+        'const DEFAULT_AGENDA = ' + JSON.stringify(currentAgenda, null, 6).replace(/\n/g, '\n    ') + ';'
+      );
+      htmlOut = htmlOut.replace(
+        /const DEFAULT_FEATURED = \{[\s\S]*?\n    \};/,
+        'const DEFAULT_FEATURED = ' + JSON.stringify(currentFeatured, null, 6).replace(/\n/g, '\n    ') + ';'
+      );
+      htmlOut = htmlOut.replace(
+        /const DEFAULT_NEWS = \[[\s\S]*?\n    \];/,
+        'const DEFAULT_NEWS = ' + JSON.stringify(currentNews, null, 6).replace(/\n/g, '\n    ') + ';'
+      );
+
+      return htmlOut;
+    }
+
+    function copyUpdatedHtmlForGitHub() {
+      try {
+        const htmlContent = buildExportableHtml();
+        const tempArea = document.createElement('textarea');
+        tempArea.value = htmlContent;
+        tempArea.style.position = 'fixed';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempArea);
+
+        showToast(lang === 'ca'
+          ? '✓ Codi index.html copiat! Enganxa’l al teu arxiu de GitHub'
+          : '✓ ¡Código index.html copiado! Pégalo en tu archivo de GitHub');
+      } catch (err) {
+        downloadUpdatedHtmlForGitHub();
+      }
+    }
+
+    function downloadUpdatedHtmlForGitHub() {
+      const htmlContent = buildExportableHtml();
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(lang === 'ca'
+        ? '✓ Arxiu index.html descarregat per pujar a GitHub'
+        : '✓ Archivo index.html descargado para subir a GitHub');
     }
 
     function loadState() {
