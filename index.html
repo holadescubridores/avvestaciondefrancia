@@ -137,6 +137,7 @@
           <a href="#nadal2026" class="hover:text-forest transition-colors" data-i18n="nav_nadal">Bon Nadal 2026</a>
           <a href="#cursos" class="hover:text-navy transition-colors" data-i18n="nav_cursos">Idees de Cursos</a>
           <a href="#socis" class="hover:text-navy transition-colors" data-i18n="nav_socis">Socis</a>
+          <a href="#noticies" class="hover:text-navy transition-colors" data-i18n="nav_noticies">Notícies</a>
           <a href="#pessebre-record" class="hover:text-ochre-dark transition-colors" data-i18n="nav_belen">Record Pessebre</a>
         </nav>
 
@@ -168,6 +169,7 @@
         <a href="#nadal2026" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-cream" data-i18n="nav_nadal">Bon Nadal 2026</a>
         <a href="#cursos" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-cream" data-i18n="nav_cursos">Idees de Cursos</a>
         <a href="#socis" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-cream" data-i18n="nav_socis">Socis</a>
+        <a href="#noticies" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-cream" data-i18n="nav_noticies">Notícies</a>
         <a href="#pessebre-record" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-navy hover:bg-cream" data-i18n="nav_belen">Record Pessebre</a>
       </div>
     </div>
@@ -267,9 +269,16 @@
                   PORTA LA TEVA CARTA AL PATGE REIAL I PREN UNA XOCOLATA CALENTA!
                 </p>
 
-                <!-- Escena il·lustrada del Patge Reial, Bústia, Tren i Xocolata -->
+                <!-- Escena il·lustrada del Patge Reial o Foto personalitzada -->
                 <div class="my-5 flex justify-center">
-                  <svg viewBox="0 0 360 155" class="w-full max-w-xs h-auto" role="img" aria-label="Patge Reial i Tren de l'Estació de França">
+                  <img
+                    id="featured-custom-img"
+                    src=""
+                    alt="Imatge acte destacat"
+                    onerror="handleFeaturedImgError()"
+                    class="hidden w-full max-h-60 object-contain rounded-2xl border border-cream-border bg-white p-1"
+                  />
+                  <svg id="featured-default-svg" viewBox="0 0 360 155" class="w-full max-w-xs h-auto" role="img" aria-label="Patge Reial i Tren de l'Estació de França">
                     <text x="42" y="34" fill="#B89B5E" font-size="16">✦</text>
                     <text x="305" y="32" fill="#B89B5E" font-size="15">❄</text>
                     <text x="148" y="25" fill="#B89B5E" font-size="14">❄</text>
@@ -317,15 +326,15 @@
                   </svg>
                 </div>
 
-                <!-- Franja blau marí inferior del cartell -->
-                <div class="rounded-2xl bg-navy p-4 sm:p-5 text-white border-2 border-ochre shadow-md">
-                  <div id="featured-date-text" class="font-extrabold text-sm sm:text-lg tracking-wide text-ochre-light" data-i18n="poster_date">
+                <!-- Franja blau marí més fosc editable amb text lliure -->
+                <div class="rounded-2xl bg-navy-dark p-4 sm:p-5 text-white border-2 border-ochre shadow-md">
+                  <div id="featured-box-line1" class="font-extrabold text-sm sm:text-lg tracking-wide text-ochre-light whitespace-pre-line">
                     DIVENDRES 18 DE DESEMBRE · 18.00 H
                   </div>
-                  <div id="featured-place-text" class="font-serif font-bold text-lg sm:text-xl mt-0.5">
+                  <div id="featured-box-line2" class="font-serif font-bold text-lg sm:text-xl mt-0.5 whitespace-pre-line">
                     FRANCESC MACIÀ, 70
                   </div>
-                  <div id="featured-extras-text" class="text-xs font-semibold tracking-wider text-white/90 mt-1.5" data-i18n="poster_extras">
+                  <div id="featured-box-line3" class="text-xs font-semibold tracking-wider text-white/90 mt-1.5 whitespace-pre-line">
                     MÚSICA, BÚSTIA REIAL I XOCOLATA PER A TOTHOM!
                   </div>
                 </div>
@@ -660,7 +669,37 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 6. ESPAI DE RECORD DEL PESSEBRE DE GOMA EVA (AL FINAL DE LA PÀGINA)   -->
+    <!-- 6. NOTÍCIES DEL BARRI (VISIBLE PER A TOTHOM · EDITABLE AMB ALT + E)   -->
+    <!-- ===================================================================== -->
+    <section id="noticies" class="py-12 sm:py-16 border-b border-cream-border bg-cream/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-navy" data-i18n="news_kicker">Actualitat Veïnal</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy mt-1" data-i18n="news_heading">Notícies del Barri</h2>
+            <p class="text-sm text-navy/75 mt-1" data-i18n="news_sub">
+              Informació, millores i novetats de l'Estació de França i Can Mulà.
+            </p>
+          </div>
+
+          <div id="news-admin-controls" class="hidden flex-wrap items-center gap-2 self-start sm:self-auto">
+            <button type="button" onclick="openNewsEditor()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy text-white text-xs sm:text-sm font-semibold hover:bg-navy-light transition-colors">
+              <span>+</span>
+              <span data-i18n="btn_add_news">Nova notícia (es posa davant)</span>
+            </button>
+            <button type="button" onclick="resetDefaultNews()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white border border-cream-border text-navy/80 hover:text-navy text-xs sm:text-sm font-semibold transition-colors" data-i18n="btn_reset_news">
+              Restaurar notícies
+            </button>
+          </div>
+        </div>
+
+        <!-- Llista de notícies (les noves s'afegeixen sempre al davant) -->
+        <div id="news-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. ESPAI DE RECORD DEL PESSEBRE DE GOMA EVA (AL FINAL DE LA PÀGINA)   -->
     <!-- ===================================================================== -->
     <section id="pessebre-record" class="py-12 sm:py-16 bg-ochre-soft/55">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -811,19 +850,24 @@
           <label for="feat-sub-input" class="block text-xs font-bold text-navy mb-1" data-i18n="lbl_feat_sub">Descripció / missatge principal *</label>
           <textarea id="feat-sub-input" rows="2" required class="w-full px-3.5 py-2 rounded-xl bg-cream border border-cream-border text-navy focus:outline-none focus:border-navy"></textarea>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="feat-date-input" class="block text-xs font-bold text-navy mb-1" data-i18n="lbl_feat_date">Data i hora *</label>
-            <input type="text" id="feat-date-input" required class="w-full px-3.5 py-2 rounded-xl bg-cream border border-cream-border text-navy focus:outline-none focus:border-navy" />
-          </div>
-          <div>
-            <label for="feat-place-input" class="block text-xs font-bold text-navy mb-1" data-i18n="lbl_feat_place">Lloc *</label>
-            <input type="text" id="feat-place-input" required class="w-full px-3.5 py-2 rounded-xl bg-cream border border-cream-border text-navy focus:outline-none focus:border-navy" />
-          </div>
-        </div>
         <div>
-          <label for="feat-extras-input" class="block text-xs font-bold text-navy mb-1" data-i18n="lbl_feat_extras">Detalls addicionals</label>
-          <input type="text" id="feat-extras-input" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-cream-border text-navy focus:outline-none focus:border-navy" />
+          <label for="feat-img-input" class="block text-xs font-bold text-navy mb-1" data-i18n="lbl_feat_img">Foto o logotip (nom d'arxiu al GitHub o URL · buit = dibuix Patge Reial)</label>
+          <input type="text" id="feat-img-input" placeholder="Ex: cartell-acte.jpg (o deixa-ho buit per al dibuix)" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-cream-border text-navy focus:outline-none focus:border-navy" />
+        </div>
+        <div class="p-3.5 rounded-2xl bg-navy-50 border border-navy/15 space-y-2.5">
+          <div class="text-xs font-bold text-navy" data-i18n="lbl_feat_box_group">Text del requadre blau fosc inferior:</div>
+          <div>
+            <label for="feat-date-input" class="block text-[11px] font-semibold text-navy/80 mb-1" data-i18n="lbl_feat_date">Línia 1 (data, hora o encapçalat) *</label>
+            <input type="text" id="feat-date-input" required class="w-full px-3 py-2 rounded-xl bg-white border border-cream-border text-navy focus:outline-none focus:border-navy" />
+          </div>
+          <div>
+            <label for="feat-place-input" class="block text-[11px] font-semibold text-navy/80 mb-1" data-i18n="lbl_feat_place">Línia 2 (lloc o text principal)</label>
+            <input type="text" id="feat-place-input" class="w-full px-3 py-2 rounded-xl bg-white border border-cream-border text-navy focus:outline-none focus:border-navy" />
+          </div>
+          <div>
+            <label for="feat-extras-input" class="block text-[11px] font-semibold text-navy/80 mb-1" data-i18n="lbl_feat_extras">Línia 3 (text lliure / detalls)</label>
+            <textarea id="feat-extras-input" rows="2" class="w-full px-3 py-2 rounded-xl bg-white border border-cream-border text-navy focus:outline-none focus:border-navy"></textarea>
+          </div>
         </div>
         <p class="text-[11px] text-navy/65 bg-ochre-soft/60 p-3 rounded-xl border border-ochre/30" data-i18n="feat_local_note">
           Es guarda en aquest navegador per a canvis ràpids. Perquè ho vegi tothom des de qualsevol dispositiu a GitHub Pages, també pots copiar aquests valors a l'HTML.
@@ -834,6 +878,41 @@
           </button>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-navy-light" data-i18n="btn_save_featured">
             Guardar canvis
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PER AFEGIR / EDITAR NOTÍCIA (MODE EDICIÓ ALT + E)               -->
+  <!-- ===================================================================== -->
+  <div id="news-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-dark/75 backdrop-blur-xs" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl border border-cream-border overflow-hidden">
+      <div class="px-5 py-4 bg-cream border-b border-cream-border flex items-center justify-between">
+        <h3 id="news-editor-modal-title" class="font-serif font-bold text-lg text-navy" data-i18n="news_editor_title">Afegir / Editar notícia</h3>
+        <button type="button" onclick="closeNewsEditor()" class="p-1.5 rounded-lg text-navy/70 hover:text-navy" aria-label="Tancar">✕</button>
+      </div>
+      <form onsubmit="saveNewsItem(event)" class="p-5 sm:p-6 overflow-y-auto space-y-3.5 text-sm">
+        <input type="hidden" id="news-edit-id" value="" />
+        <div>
+          <label for="news-photo-input" class="block text-xs font-bold text-navy mb-1" data-i18n="lbl_news_photo">Foto (nom d'arxiu al GitHub o enllaç URL, opcional)</label>
+          <input type="text" id="news-photo-input" placeholder="Ex: noticia-3.jpg" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-cream-border text-navy focus:outline-none focus:border-navy" />
+        </div>
+        <div>
+          <label for="news-title-input" class="block text-xs font-bold text-navy mb-1" data-i18n="lbl_news_title">Títol de la notícia *</label>
+          <input type="text" id="news-title-input" required placeholder="Ex: Nova activitat al barri" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-cream-border text-navy focus:outline-none focus:border-navy" />
+        </div>
+        <div>
+          <label for="news-body-input" class="block text-xs font-bold text-navy mb-1" data-i18n="lbl_news_body">Text de la notícia *</label>
+          <textarea id="news-body-input" rows="5" required placeholder="Escriu aquí el contingut complet de la notícia..." class="w-full px-3.5 py-2 rounded-xl bg-cream border border-cream-border text-navy focus:outline-none focus:border-navy"></textarea>
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeNewsEditor()" class="px-4 py-2 rounded-xl border border-cream-border bg-white text-xs font-semibold text-navy/75 hover:text-navy" data-i18n="btn_close">
+            Tancar
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-navy-light" data-i18n="btn_save_news">
+            Publicar notícia
           </button>
         </div>
       </form>
@@ -871,6 +950,7 @@
       ca: {
         q1: "T'HAS PORTAT BÉ?",
         sub: "PORTA LA TEVA CARTA AL PATGE REIAL I PREN UNA XOCOLATA CALENTA!",
+        img: "",
         date: "DIVENDRES 18 DE DESEMBRE · 18.00 H",
         place: "FRANCESC MACIÀ, 70",
         extras: "MÚSICA, BÚSTIA REIAL I XOCOLATA PER A TOTHOM!"
@@ -878,10 +958,647 @@
       es: {
         q1: "¿TE HAS PORTADO BIEN?",
         sub: "¡TRAE TU CARTA AL PAJE REAL Y TOMA UN CHOCOLATE CALIENTE!",
+        img: "",
         date: "VIERNES 18 DE DICIEMBRE · 18.00 H",
         place: "FRANCESC MACIÀ, 70",
         extras: "¡MÚSICA, BUZÓN REAL Y CHOCOLATE PARA TODOS!"
       }
+    };
+
+    const DEFAULT_NEWS = [
+      {
+        id: 101,
+        photo: "noticia-nadal-mollet.jpg",
+        title: {
+          ca: "Protagonista al Nadal de Mollet",
+          es: "Protagonista en la Navidad de Mollet"
+        },
+        text: {
+          ca: "El barri de l'Estació de França - Can Mulà viu intensament les festes nadalenques amb activitats veïnals, il·lusió per als més petits i esperit de comunitat a Mollet del Vallès.",
+          es: "El barrio de la Estació de França - Can Mulà vive intensamente las fiestas navideñas con actividades vecinales, ilusión para los más pequeños y espíritu de comunidad en Mollet del Vallès."
+        }
+      },
+      {
+        id: 102,
+        photo: "noticia-38-punts-llum.jpg",
+        title: {
+          ca: "38 nous punts de llum",
+          es: "38 nuevos puntos de luz"
+        },
+        text: {
+          ca: "Al barri de l’Estació de França, l’actuació se centrarà majoritàriament en la substitució de llumeneres i blocs òptics.\n\nA més, el projecte preveu instal·lar 38 nous punts de llum:\n\n• S’actuarà al tram del carrer de Sant Ramon comprès entre la plaça de la República i l’estació de Rodalies.\n• Llum general als carrers d’Alexander Fleming, Francesc Macià i Lluís Duran.\n• Es reforçarà la il·luminació al carrer de Berenguer III i al carrer d’Itàlia entre els carrers de Francesc Macià i Alexander Fleming.\n• El projecte millorarà la llum a la pista esportiva de la plaça de la República i a les zones de jocs infantils de la plaça de la Constitució.",
+          es: "En el barrio de la Estació de França, la actuación se centrará mayoritariamente en la sustitución de luminarias y bloques ópticos.\n\nAdemás, el proyecto prevé instalar 38 nuevos puntos de luz:\n\n• Se actuará en el tramo de la calle de Sant Ramon comprendido entre la plaza de la República y la estación de Rodalies.\n• Luz general en las calles de Alexander Fleming, Francesc Macià y Lluís Duran.\n• Se reforzará la iluminación en la calle de Berenguer III y en la calle de Itàlia entre las calles de Francesc Macià y Alexander Fleming.\n• El proyecto mejorará la luz en la pista deportiva de la plaza de la República y en las zonas de juegos infantiles de la plaza de la Constitució."
+        }
+      }
+    ];
+
+    const I18N = {
+      ca: {
+        nav_agenda: "Agenda d'Actes",
+        nav_nadal: "Bon Nadal 2026",
+        nav_noticies: "Notícies",
+        nav_belen: "Record Pessebre",
+        nav_cursos: "Idees de Cursos",
+        nav_socis: "Socis",
+        hero_barri: "Estació de França - Can Mulà · Mollet del Vallès",
+        hero_title: "Fem barri, compartim el Nadal",
+        hero_desc: "Espai veïnal de l'Estació de França i Can Mulà. Vine a portar la carta al Patge Reial, felicita les festes amb el veïnat, proposa cursos i fes-te soci.",
+        btn_go_patge: "Patge Reial · 18/12 (18:00 h)",
+        btn_go_socis: "Fer-me Soci / Simpatitzant",
+        poster_top: "Proper Acte Destacat",
+        btn_edit_featured: "✏️ Editar destacat",
+        featured_editor_title: "Editar acte destacat",
+        lbl_feat_title: "Títol gran / reclam *",
+        lbl_feat_sub: "Descripció / missatge principal *",
+        lbl_feat_img: "Foto o logotip (nom d'arxiu al GitHub o URL · buit = dibuix Patge Reial)",
+        lbl_feat_box_group: "Text del requadre blau fosc inferior:",
+        lbl_feat_date: "Línia 1 (data, hora o encapçalat) *",
+        lbl_feat_place: "Línia 2 (lloc o text principal)",
+        lbl_feat_extras: "Línia 3 (text lliure / detalls)",
+        feat_local_note: "Es guarda en aquest navegador per a canvis ràpids. Perquè ho vegi tothom des de qualsevol dispositiu a GitHub Pages, també pots copiar aquests valors a l'HTML.",
+        btn_reset_featured: "Restaurar Patge Reial",
+        btn_save_featured: "Guardar canvis",
+        btn_clear_events: "🗑️ Esborrar tota l'agenda",
+        agenda_empty: "No hi ha cap acte programat en aquest moment.",
+        toast_admin_on: "Mode edició activat (Alt + E)",
+        toast_admin_off: "Mode edició desactivat",
+        toast_agenda_cleared: "S'ha esborrat tota l'agenda",
+        news_kicker: "Actualitat Veïnal",
+        news_heading: "Notícies del Barri",
+        news_sub: "Informació, millores i novetats de l'Estació de França i Can Mulà.",
+        btn_add_news: "Nova notícia (es posa davant)",
+        btn_reset_news: "Restaurar notícies",
+        news_editor_title: "Afegir / Editar notícia",
+        lbl_news_photo: "Foto (nom d'arxiu al GitHub o enllaç URL, opcional)",
+        lbl_news_title: "Títol de la notícia *",
+        lbl_news_body: "Text de la notícia *",
+        btn_save_news: "Publicar notícia",
+        toast_news_ok: "Notícia guardada",
+        poster_q1: "T'HAS PORTAT BÉ?",
+        poster_sub: "PORTA LA TEVA CARTA AL PATGE REIAL I PREN UNA XOCOLATA CALENTA!",
+        poster_date: "DIVENDRES 18 DE DESEMBRE · 18.00 H",
+        poster_extras: "MÚSICA, BÚSTIA REIAL I XOCOLATA PER A TOTHOM!",
+        agenda_kicker: "Calendari del Barri",
+        agenda_heading: "Agenda d'Actes",
+        agenda_sub: "Proper acte destacat: Patge Reial el divendres 18 de desembre a les 18:00 h a Francesc Macià, 70.",
+        btn_add_event: "Afegir acte",
+        add_event_title: "Afegir un nou acte a l'agenda",
+        lbl_ev_date: "Data *",
+        lbl_ev_time: "Hora *",
+        lbl_ev_title: "Acte *",
+        lbl_ev_place: "Lloc *",
+        btn_reset_events: "Restaurar agenda",
+        btn_save_event: "Guardar acte",
+        nadal_kicker: "Felicitació Oficial del Veïnat",
+        nadal_heading: "Bon Nadal 2026 · Estació de França i Can Mulà",
+        nadal_fallback_hint: "Puja la foto oficial amb el nom «bon-nadal-2026.jpeg» al repositori de GitHub perquè es mostri aquí automàticament.",
+        nadal_badge: "★ Foto Oficial del Veïnat · Nadal 2026",
+        nadal_card_title: "Bon Nadal 2026 us desitgen els veïns de l'Estació de França",
+        nadal_card_p: "Veïns, veïnes, infants i famílies del barri reunides al voltant de l'arbre il·luminat per celebrar les festes junts a Mollet del Vallès.",
+        btn_share_ig: "Veure a Instagram",
+        belen_badge_mem: "Espai de Record",
+        belen_badge_no: "Enguany no hi ha pessebre",
+        belen_photo_title: "Pessebre artesanal de Goma EVA",
+        belen_photo_hint: "Puja la foto amb el nom «pessebre-goma-eva.jpg» al repositori de GitHub.",
+        belen_title: "Record del Pessebre de Goma EVA",
+        belen_p1: "Aquest any no hi ha pessebre muntat al barri, però volem conservar aquí el record de l'estimat Pessebre de Goma EVA fet a mà en edicions anteriors pels veïns i veïnes.",
+        belen_p2: "Pots tornar a veure el vídeo de record d'aquell treball artesanal col·lectiu directament a YouTube.",
+        belen_btn_video: "Veure vídeo del Pessebre a YouTube",
+        cursos_kicker: "Bústia de Propostes i Clubs",
+        cursos_heading: "Proposa Idees de Cursos i Activitats",
+        cursos_sub: "Indica si participaries com a profe o alumna/e, proposa una temàtica i deixa els teus suggeriments.",
+        lbl_rol_curso: "Com t'agradaria participar? *",
+        rol_alumna: "🎓 Alumna / Alumne",
+        rol_alumna_desc: "Vull assistir i aprendre",
+        rol_profe: "🧑‍🏫 Profe / Monitor/a",
+        rol_profe_desc: "Puc impartir o guiar",
+        clubs_title: "Suggeriments d'idea (fes clic per seleccionar):",
+        club_0: "CLUBS TEMÀTICS oberts",
+        club_1: "ACTIVITATS PUNTUALS (tastos de vi, vermuts, cluedos, Risoteràpia)",
+        club_2: "PASSEJADES SALUDABLES",
+        club_3: "SORTIDES DE CAP DE SETMANA",
+        lbl_idea_titol: "Idea de curs, taller o club *",
+        lbl_idea_nom: "El teu nom *",
+        lbl_idea_contacte: "Contacte *",
+        lbl_idea_comentari: "Suggeriment de dia, horari o comentaris",
+        link_gform_cursos: "Obrir formulari extern ↗",
+        btn_send_idea: "Enviar proposta",
+        socis_kicker: "Participa amb l'Associació",
+        socis_heading: "Modalitats de Soci / Col·laboració",
+        socis_sub: "Indica el teu nom i contacte i tria la teva categoria: Simpatitzant (0 €), Soci/a (10 €) o Mecenes (donació extra).",
+        lbl_soci_nom: "Nom i cognoms *",
+        lbl_soci_contacte: "Contacte (telèfon o correu) *",
+        cat_simp_title: "Simpatitzant",
+        cat_simp_desc: "Suport i seguiment de les activitats del barri",
+        cat_soci_title: "Soci/a",
+        cat_soci_desc: "Quota de soci/a de l'associació",
+        cat_mec_title: "Mecenes",
+        cat_mec_desc: "Aportació amb donació extra per al barri",
+        cat_mec_badge: "Donació extra",
+        lbl_mecenes_import: "Import de la donació extra (€)",
+        link_gform_socis: "Obrir formulari extern ↗",
+        btn_send_soci: "Confirmar selecció",
+        btn_close: "Tancar",
+        toast_event_ok: "Acte afegit a l'agenda",
+        toast_featured_ok: "Acte destacat actualitzat",
+        toast_idea_ok: "Proposta registrada",
+        toast_soci_ok: "Categoria registrada"
+      },
+      es: {
+        nav_agenda: "Agenda de Actos",
+        nav_nadal: "Bon Nadal 2026",
+        nav_noticies: "Noticias",
+        nav_belen: "Recuerdo Belén",
+        nav_cursos: "Ideas de Cursos",
+        nav_socis: "Socios",
+        hero_barri: "Estació de França - Can Mulà · Mollet del Vallès",
+        hero_title: "Hacemos barrio, compartimos la Navidad",
+        hero_desc: "Espacio vecinal de la Estació de França y Can Mulà. Ven a traer tu carta al Paje Real, felicita las fiestas con el vecindario, propón cursos y hazte socio.",
+        btn_go_patge: "Paje Real · 18/12 (18:00 h)",
+        btn_go_socis: "Hacerme Socio / Simpatizante",
+        poster_top: "Próximo Acto Destacado",
+        btn_edit_featured: "✏️ Editar destacado",
+        featured_editor_title: "Editar acto destacado",
+        lbl_feat_title: "Título grande / reclamo *",
+        lbl_feat_sub: "Descripción / mensaje principal *",
+        lbl_feat_img: "Foto o logotipo (nombre de archivo en GitHub o URL · vacío = dibujo Paje Real)",
+        lbl_feat_box_group: "Texto del recuadro azul oscuro inferior:",
+        lbl_feat_date: "Línea 1 (fecha, hora o encabezado) *",
+        lbl_feat_place: "Línea 2 (lugar o texto principal)",
+        lbl_feat_extras: "Línea 3 (texto libre / detalles)",
+        feat_local_note: "Se guarda en este navegador para cambios rápidos. Para que lo vea todo el mundo desde cualquier dispositivo en GitHub Pages, también puedes copiar estos valores al HTML.",
+        btn_reset_featured: "Restaurar Paje Real",
+        btn_save_featured: "Guardar cambios",
+        btn_clear_events: "🗑️ Borrar toda la agenda",
+        agenda_empty: "No hay ningún acto programado en este momento.",
+        toast_admin_on: "Modo edición activado (Alt + E)",
+        toast_admin_off: "Modo edición desactivado",
+        toast_agenda_cleared: "Se ha borrado toda la agenda",
+        news_kicker: "Actualidad Vecinal",
+        news_heading: "Noticias del Barrio",
+        news_sub: "Información, mejoras y novedades de la Estació de França y Can Mulà.",
+        btn_add_news: "Nueva noticia (se pone delante)",
+        btn_reset_news: "Restaurar noticias",
+        news_editor_title: "Añadir / Editar noticia",
+        lbl_news_photo: "Foto (nombre de archivo en GitHub o enlace URL, opcional)",
+        lbl_news_title: "Título de la noticia *",
+        lbl_news_body: "Texto de la noticia *",
+        btn_save_news: "Publicar noticia",
+        toast_news_ok: "Noticia guardada",
+        poster_q1: "¿TE HAS PORTADO BIEN?",
+        poster_sub: "¡TRAE TU CARTA AL PAJE REAL Y TOMA UN CHOCOLATE CALIENTE!",
+        poster_date: "VIERNES 18 DE DICIEMBRE · 18.00 H",
+        poster_extras: "¡MÚSICA, BUZÓN REAL Y CHOCOLATE PARA TODOS!",
+        agenda_kicker: "Calendario del Barrio",
+        agenda_heading: "Agenda de Actos",
+        agenda_sub: "Próximo acto destacado: Paje Real el viernes 18 de diciembre a las 18:00 h en Francesc Macià, 70.",
+        btn_add_event: "Añadir acto",
+        add_event_title: "Añadir un nuevo acto a la agenda",
+        lbl_ev_date: "Fecha *",
+        lbl_ev_time: "Hora *",
+        lbl_ev_title: "Acto *",
+        lbl_ev_place: "Lugar *",
+        btn_reset_events: "Restaurar agenda",
+        btn_save_event: "Guardar acto",
+        nadal_kicker: "Felicitación Oficial del Vecindario",
+        nadal_heading: "Bon Nadal 2026 · Estació de França y Can Mulà",
+        nadal_fallback_hint: "Sube la foto oficial con el nombre «bon-nadal-2026.jpeg» al repositorio de GitHub para que se muestre aquí automáticamente.",
+        nadal_badge: "★ Foto Oficial del Vecindario · Navidad 2026",
+        nadal_card_title: "Bon Nadal 2026 us desitgen els veïns de l'Estació de França",
+        nadal_card_p: "Vecinos, vecinas, niños y familias del barrio reunidos alrededor del árbol iluminado para celebrar las fiestas juntos en Mollet del Vallès.",
+        btn_share_ig: "Ver en Instagram",
+        belen_badge_mem: "Espacio de Recuerdo",
+        belen_badge_no: "Este año no hay belén",
+        belen_photo_title: "Belén artesanal de Goma EVA",
+        belen_photo_hint: "Sube la foto con el nombre «pessebre-goma-eva.jpg» al repositorio de GitHub.",
+        belen_title: "Recuerdo del Belén de Goma EVA",
+        belen_p1: "Este año no hay belén montado en el barrio, pero queremos conservar aquí el recuerdo del querido Belén de Goma EVA hecho a mano en ediciones anteriores por los vecinos y vecinas.",
+        belen_p2: "Puedes volver a ver el vídeo de recuerdo de aquel trabajo artesanal colectivo directamente en YouTube.",
+        belen_btn_video: "Ver vídeo del Belén en YouTube",
+        cursos_kicker: "Buzón de Propuestas y Clubs",
+        cursos_heading: "Propón Ideas de Cursos y Actividades",
+        cursos_sub: "Indica si participarías como profe o alumna/o, propón una temática y deja tus sugerencias.",
+        lbl_rol_curso: "¿Cómo te gustaría participar? *",
+        rol_alumna: "🎓 Alumna / Alumno",
+        rol_alumna_desc: "Quiero asistir y aprender",
+        rol_profe: "🧑‍🏫 Profe / Monitor/a",
+        rol_profe_desc: "Puedo impartir o guiar",
+        clubs_title: "Sugerencias de idea (haz clic para seleccionar):",
+        club_0: "CLUBS TEMÁTICOS abiertos",
+        club_1: "ACTIVIDADES PUNTUALES (catas vino, vermuts, cluedos, Risoterapia)",
+        club_2: "PASEOS SALUDABLES",
+        club_3: "SALIDAS DE FIN DE SEMANA",
+        lbl_idea_titol: "Idea de curso, taller o club *",
+        lbl_idea_nom: "Tu nombre *",
+        lbl_idea_contacte: "Contacto *",
+        lbl_idea_comentari: "Sugerencia de día, horario o comentarios",
+        link_gform_cursos: "Abrir formulario externo ↗",
+        btn_send_idea: "Enviar propuesta",
+        socis_kicker: "Participa con la Asociación",
+        socis_heading: "Modalidades de Socio / Colaboración",
+        socis_sub: "Indica tu nombre y contacto y elige tu categoría: Simpatitzant (0 €), Soci/a (10 €) o Mecenes (donació extra).",
+        lbl_soci_nom: "Nombre y apellidos *",
+        lbl_soci_contacte: "Contacto (teléfono o correo) *",
+        cat_simp_title: "Simpatitzant",
+        cat_simp_desc: "Apoyo y seguimiento de las actividades del barrio",
+        cat_soci_title: "Soci/a",
+        cat_soci_desc: "Cuota de socio/a de la asociación",
+        cat_mec_title: "Mecenes",
+        cat_mec_desc: "Aportación con donación extra para el barrio",
+        cat_mec_badge: "Donación extra",
+        lbl_mecenes_import: "Importe de la donación extra (€)",
+        link_gform_socis: "Abrir formulario externo ↗",
+        btn_send_soci: "Confirmar selección",
+        btn_close: "Cerrar",
+        toast_event_ok: "Acto añadido a la agenda",
+        toast_featured_ok: "Acto destacado actualizado",
+        toast_idea_ok: "Propuesta registrada",
+        toast_soci_ok: "Categoría registrada"
+      }
+    };
+
+    let lang = 'ca';
+    let agendaItems = [];
+    let featuredAct = null;
+    let newsItems = [];
+    let isAdminMode = false;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+      loadState();
+      initAdminMode();
+      renderFeaturedAct();
+      renderAgenda();
+      renderNews();
+
+      document.addEventListener('keydown', (e) => {
+        if (e.altKey && !e.ctrlKey && !e.metaKey && e.key && e.key.toLowerCase() === 'e') {
+          e.preventDefault();
+          toggleAdminMode();
+        }
+      });
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      const infoModal = document.getElementById('info-modal');
+      if (infoModal) {
+        infoModal.addEventListener('click', (e) => {
+          if (e.target.id === 'info-modal') closeInfoModal();
+        });
+      }
+
+      const featModal = document.getElementById('featured-editor-modal');
+      if (featModal) {
+        featModal.addEventListener('click', (e) => {
+          if (e.target.id === 'featured-editor-modal') closeFeaturedEditor();
+        });
+      }
+
+      const newsModal = document.getElementById('news-editor-modal');
+      if (newsModal) {
+        newsModal.addEventListener('click', (e) => {
+          if (e.target.id === 'news-editor-modal') closeNewsEditor();
+        });
+      }
+    });
+
+    function initAdminMode() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') === '1') {
+        isAdminMode = true;
+      }
+      applyAdminVisibility(false);
+    }
+
+    function toggleAdminMode() {
+      isAdminMode = !isAdminMode;
+      applyAdminVisibility(true);
+    }
+
+    function applyAdminVisibility(notify) {
+      const editFeatBtn = document.getElementById('btn-edit-featured');
+      const agendaAdmin = document.getElementById('agenda-admin-controls');
+      const newsAdmin = document.getElementById('news-admin-controls');
+      const addPanel = document.getElementById('add-event-panel');
+
+      if (editFeatBtn) {
+        editFeatBtn.classList.toggle('hidden', !isAdminMode);
+        editFeatBtn.classList.toggle('inline-flex', isAdminMode);
+      }
+
+      if (agendaAdmin) {
+        agendaAdmin.classList.toggle('hidden', !isAdminMode);
+        agendaAdmin.classList.toggle('flex', isAdminMode);
+      }
+
+      if (newsAdmin) {
+        newsAdmin.classList.toggle('hidden', !isAdminMode);
+        newsAdmin.classList.toggle('flex', isAdminMode);
+      }
+
+      if (!isAdminMode && addPanel) {
+        addPanel.classList.add('hidden');
+      }
+
+      renderNews();
+
+      if (notify) {
+        showToast(isAdminMode ? I18N[lang].toast_admin_on : I18N[lang].toast_admin_off);
+      }
+    }
+
+    function loadState() {
+      try {
+        const savedAgenda = localStorage.getItem('avv_agenda_mollet_v1');
+        agendaItems = savedAgenda ? JSON.parse(savedAgenda) : [...DEFAULT_AGENDA];
+      } catch (e) {
+        agendaItems = [...DEFAULT_AGENDA];
+      }
+
+      try {
+        const savedFeatured = localStorage.getItem('avv_featured_mollet_v1');
+        featuredAct = savedFeatured ? JSON.parse(savedFeatured) : null;
+      } catch (e) {
+        featuredAct = null;
+      }
+
+      try {
+        const savedNews = localStorage.getItem('avv_news_mollet_v1');
+        newsItems = savedNews ? JSON.parse(savedNews) : JSON.parse(JSON.stringify(DEFAULT_NEWS));
+      } catch (e) {
+        newsItems = JSON.parse(JSON.stringify(DEFAULT_NEWS));
+      }
+    }
+
+    function renderFeaturedAct() {
+      const data = (featuredAct && featuredAct[lang]) ? featuredAct[lang] : DEFAULT_FEATURED[lang];
+      const q1El = document.getElementById('featured-q1-text');
+      const subEl = document.getElementById('featured-sub-text');
+      const imgEl = document.getElementById('featured-custom-img');
+      const svgEl = document.getElementById('featured-default-svg');
+      const line1El = document.getElementById('featured-box-line1');
+      const line2El = document.getElementById('featured-box-line2');
+      const line3El = document.getElementById('featured-box-line3');
+
+      if (q1El) q1El.textContent = data.q1;
+      if (subEl) subEl.textContent = data.sub;
+      if (line1El) line1El.textContent = data.date || '';
+      if (line2El) {
+        line2El.textContent = data.place || '';
+        line2El.classList.toggle('hidden', !data.place);
+      }
+      if (line3El) {
+        line3El.textContent = data.extras || '';
+        line3El.classList.toggle('hidden', !data.extras);
+      }
+
+      const customImg = (data.img || '').trim();
+      if (customImg && imgEl && svgEl) {
+        imgEl.src = customImg;
+        imgEl.classList.remove('hidden');
+        svgEl.classList.add('hidden');
+      } else if (imgEl && svgEl) {
+        imgEl.classList.add('hidden');
+        svgEl.classList.remove('hidden');
+      }
+    }
+
+    function handleFeaturedImgError() {
+      const imgEl = document.getElementById('featured-custom-img');
+      const svgEl = document.getElementById('featured-default-svg');
+      if (imgEl) imgEl.classList.add('hidden');
+      if (svgEl) svgEl.classList.remove('hidden');
+    }
+
+    function openFeaturedEditor() {
+      const data = (featuredAct && featuredAct[lang]) ? featuredAct[lang] : DEFAULT_FEATURED[lang];
+      document.getElementById('feat-title-input').value = data.q1;
+      document.getElementById('feat-sub-input').value = data.sub;
+      document.getElementById('feat-img-input').value = data.img || '';
+      document.getElementById('feat-date-input').value = data.date;
+      document.getElementById('feat-place-input').value = data.place;
+      document.getElementById('feat-extras-input').value = data.extras;
+
+      const modal = document.getElementById('featured-editor-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFeaturedEditor() {
+      const modal = document.getElementById('featured-editor-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function saveFeaturedAct(e) {
+      e.preventDefault();
+      if (!featuredAct) {
+        featuredAct = JSON.parse(JSON.stringify(DEFAULT_FEATURED));
+      }
+
+      featuredAct[lang] = {
+        q1: document.getElementById('feat-title-input').value.trim(),
+        sub: document.getElementById('feat-sub-input').value.trim(),
+        img: document.getElementById('feat-img-input').value.trim(),
+        date: document.getElementById('feat-date-input').value.trim(),
+        place: document.getElementById('feat-place-input').value.trim(),
+        extras: document.getElementById('feat-extras-input').value.trim()
+      };
+
+      try {
+        localStorage.setItem('avv_featured_mollet_v1', JSON.stringify(featuredAct));
+      } catch (err) {}
+
+      renderFeaturedAct();
+      closeFeaturedEditor();
+      showToast(I18N[lang].toast_featured_ok);
+    }
+
+    function resetFeaturedAct() {
+      featuredAct = null;
+      try {
+        localStorage.removeItem('avv_featured_mollet_v1');
+      } catch (err) {}
+      renderFeaturedAct();
+      closeFeaturedEditor();
+      showToast(I18N[lang].toast_featured_ok);
+    }
+
+    function renderNews() {
+      const container = document.getElementById('news-list');
+      if (!container) return;
+
+      if (!newsItems || newsItems.length === 0) {
+        container.innerHTML = `
+          <div class="md:col-span-2 p-6 rounded-2xl bg-white border border-cream-border text-center text-sm text-navy/75">
+            ${lang === 'ca' ? 'No hi ha notícies publicades en aquest moment.' : 'No hay noticias publicadas en este momento.'}
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = newsItems.map((item, idx) => {
+        const titleText = typeof item.title === 'object' ? (item.title[lang] || item.title.ca) : item.title;
+        const bodyText = typeof item.text === 'object' ? (item.text[lang] || item.text.ca) : item.text;
+        const photoSrc = (item.photo || '').trim();
+
+        return `
+          <article class="bg-white rounded-3xl border border-cream-border shadow-card overflow-hidden flex flex-col justify-between">
+            <div>
+              ${photoSrc ? `
+                <div class="bg-navy-50 border-b border-cream-border overflow-hidden">
+                  <img
+                    src="${photoSrc}"
+                    alt="${titleText.replace(/"/g, '&quot;')}"
+                    onerror="this.parentElement.style.display='none'"
+                    class="w-full max-h-64 object-cover block"
+                  />
+                </div>
+              ` : ''}
+              <div class="p-6 sm:p-7 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-ochre-soft text-ochre-dark text-[11px] font-bold uppercase tracking-wider">
+                    ${lang === 'ca' ? 'Notícia' : 'Noticia'} #${newsItems.length - idx}
+                  </span>
+                  ${isAdminMode ? `
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" onclick="openNewsEditor(${item.id})" class="px-2.5 py-1 rounded-lg bg-cream border border-cream-border hover:border-navy text-xs font-semibold text-navy">
+                        ✏️ ${lang === 'ca' ? 'Editar' : 'Editar'}
+                      </button>
+                      <button type="button" onclick="deleteNewsItem(${item.id})" class="px-2.5 py-1 rounded-lg bg-xmasred-soft border border-xmasred/25 hover:bg-xmasred hover:text-white text-xs font-semibold text-xmasred">
+                        🗑️
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+                <h3 class="font-serif font-bold text-xl text-navy leading-snug">${titleText}</h3>
+                <p class="text-sm text-navy/85 leading-relaxed whitespace-pre-line">${bodyText}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openNewsEditor(editId) {
+      const idInput = document.getElementById('news-edit-id');
+      const photoInput = document.getElementById('news-photo-input');
+      const titleInput = document.getElementById('news-title-input');
+      const bodyInput = document.getElementById('news-body-input');
+
+      if (editId) {
+        const existing = newsItems.find(n => n.id === editId);
+        if (existing) {
+          idInput.value = existing.id;
+          photoInput.value = existing.photo || '';
+          titleInput.value = typeof existing.title === 'object' ? (existing.title[lang] || existing.title.ca) : existing.title;
+          bodyInput.value = typeof existing.text === 'object' ? (existing.text[lang] || existing.text.ca) : existing.text;
+        }
+      } else {
+        idInput.value = '';
+        photoInput.value = '';
+        titleInput.value = '';
+        bodyInput.value = '';
+      }
+
+      const modal = document.getElementById('news-editor-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeNewsEditor() {
+      const modal = document.getElementById('news-editor-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function saveNewsItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById('news-edit-id').value;
+      const photo = document.getElementById('news-photo-input').value.trim();
+      const title = document.getElementById('news-title-input').value.trim();
+      const text = document.getElementById('news-body-input').value.trim();
+      if (!title || !text) return;
+
+      if (editId) {
+        const idx = newsItems.findIndex(n => String(n.id) === String(editId));
+        if (idx !== -1) {
+          const prev = newsItems[idx];
+          const updatedTitle = typeof prev.title === 'object' ? { ...prev.title, [lang]: title } : { ca: title, es: title };
+          const updatedText = typeof prev.text === 'object' ? { ...prev.text, [lang]: text } : { ca: text, es: text };
+          newsItems[idx] = { ...prev, photo, title: updatedTitle, text: updatedText };
+        }
+      } else {
+        // Les notícies noves (com la notícia 3) s'afegeixen sempre al davant (unshift)
+        newsItems.unshift({
+          id: Date.now(),
+          photo,
+          title: { ca: title, es: title },
+          text: { ca: text, es: text }
+        });
+      }
+
+      try {
+        localStorage.setItem('avv_news_mollet_v1', JSON.stringify(newsItems));
+      } catch (err) {}
+
+      renderNews();
+      closeNewsEditor();
+      showToast(I18N[lang].toast_news_ok);
+    }
+
+    function deleteNewsItem(id) {
+      newsItems = newsItems.filter(n => n.id !== id);
+      try {
+        localStorage.setItem('avv_news_mollet_v1', JSON.stringify(newsItems));
+      } catch (err) {}
+      renderNews();
+    }
+
+    function resetDefaultNews() {
+      newsItems = JSON.parse(JSON.stringify(DEFAULT_NEWS));
+      try {
+        localStorage.removeItem('avv_news_mollet_v1');
+      } catch (err) {}
+      renderNews();
+      showToast(I18N[lang].toast_news_ok);
+    }
+
+    function setLanguage(newLang) {
+      lang = newLang;
+      document.documentElement.lang = newLang;
+
+      const bCa = document.getElementById('btn-lang-ca');
+      const bEs = document.getElementById('btn-lang-es');
+      if (newLang === 'ca') {
+        bCa.className = "px-2.5 py-1.5 rounded-lg bg-navy text-white transition-all";
+        bEs.className = "px-2.5 py-1.5 rounded-lg text-navy/70 hover:text-navy transition-all";
+      } else {
+        bEs.className = "px-2.5 py-1.5 rounded-lg bg-navy text-white transition-all";
+        bCa.className = "px-2.5 py-1.5 rounded-lg text-navy/70 hover:text-navy transition-all";
+      }
+
+      const dict = I18N[newLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      renderFeaturedAct();
+      renderAgenda();
+      renderNews();
+    }
     };
 
     const I18N = {
@@ -1543,23 +2260,4 @@
     }
 
     function closeInfoModal() {
-      const modal = document.getElementById('info-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-label').textContent = msg;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 2600);
-    }
-  </script>
-</body>
-</html>
+      const modal = 
